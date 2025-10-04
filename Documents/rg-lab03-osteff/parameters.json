@@ -1,0 +1,39 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_vm_osteff_name": {
+            "value": null
+        },
+        "virtualMachines_vm1_osteff_name": {
+            "value": null
+        },
+        "sshPublicKeys_vm_osteff_key_name": {
+            "value": null
+        },
+        "bastionHosts_bastion_osteff_name": {
+            "value": null
+        },
+        "publicIPAddresses_vm1_osteff_ip_name": {
+            "value": null
+        },
+        "networkInterfaces_vm_osteff372_z3_name": {
+            "value": null
+        },
+        "networkSecurityGroups_vm_osteff_nsg_name": {
+            "value": null
+        },
+        "publicIPAddresses_pip_bastion_osteff_name": {
+            "value": null
+        },
+        "disks_vm1_osteff_OsDisk_1_23b7c8b9d20f45ba930f53ce4b85959b_externalid": {
+            "value": null
+        },
+        "networkInterfaces_vm1_osteff506_externalid": {
+            "value": null
+        },
+        "virtualNetworks_vnet_core_osteff_externalid": {
+            "value": null
+        }
+    }
+}

@@ -1,0 +1,372 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "virtualMachines_vm_osteff_name": {
+            "defaultValue": "vm-osteff",
+            "type": "String"
+        },
+        "virtualMachines_vm1_osteff_name": {
+            "defaultValue": "vm1-osteff",
+            "type": "String"
+        },
+        "sshPublicKeys_vm_osteff_key_name": {
+            "defaultValue": "vm-osteff_key",
+            "type": "String"
+        },
+        "bastionHosts_bastion_osteff_name": {
+            "defaultValue": "bastion-osteff",
+            "type": "String"
+        },
+        "publicIPAddresses_vm1_osteff_ip_name": {
+            "defaultValue": "vm1-osteff-ip",
+            "type": "String"
+        },
+        "networkInterfaces_vm_osteff372_z3_name": {
+            "defaultValue": "vm-osteff372_z3",
+            "type": "String"
+        },
+        "networkSecurityGroups_vm_osteff_nsg_name": {
+            "defaultValue": "vm-osteff-nsg",
+            "type": "String"
+        },
+        "publicIPAddresses_pip_bastion_osteff_name": {
+            "defaultValue": "pip-bastion-osteff",
+            "type": "String"
+        },
+        "disks_vm1_osteff_OsDisk_1_23b7c8b9d20f45ba930f53ce4b85959b_externalid": {
+            "defaultValue": "/subscriptions/86661d94-7eb1-4d26-9391-fb452828539c/resourceGroups/rg-lab03-osteff/providers/Microsoft.Compute/disks/vm1-osteff_OsDisk_1_23b7c8b9d20f45ba930f53ce4b85959b",
+            "type": "String"
+        },
+        "networkInterfaces_vm1_osteff506_externalid": {
+            "defaultValue": "/subscriptions/86661d94-7eb1-4d26-9391-fb452828539c/resourceGroups/rg-lab03-osteff/providers/Microsoft.Network/networkInterfaces/vm1-osteff506",
+            "type": "String"
+        },
+        "virtualNetworks_vnet_core_osteff_externalid": {
+            "defaultValue": "/subscriptions/86661d94-7eb1-4d26-9391-fb452828539c/resourceGroups/rg-lab03-osteff/providers/Microsoft.Network/virtualNetworks/vnet-core-osteff",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.Compute/sshPublicKeys",
+            "apiVersion": "2024-11-01",
+            "name": "[parameters('sshPublicKeys_vm_osteff_key_name')]",
+            "location": "eastus2",
+            "properties": {
+                "publicKey": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCovTFcITIu+mZRLVv4Bhz7MGrgrD32fUb2DQWR+PfPuMSWWNQXZM2+SpFDTUAIJLYa3uB7usXoX/YinyBXv8B/Vc4/wz1dFGFtkw87xrO53Z466mwE1cz3YZlFMN6gMaHCkAJeldS4lo+74FPClpo8yzl+kK8Hxi5hY8yefTtmNROw23VO1DVWax6QBvFQj+yoBwu34qrXhVgUQxuPmmxu0n9ywoGutA+uNfZ82aqNZ9O8XmcHoR+9I07SYD2k/fAumE4rIlwhtLVB8YbQif5X2JZj5JIo9jECXxwA8fMNqGk6AHdDmwHFekMdz2KdjIrXWvkygHjVREmCs66x0P+Btu2mpP6Wny73dibRKrRWf06gj6IsfTwr1MM6m0/9p7FRZMmlxRLWUcsjsnqr6v9n0rEMwScrdLW/K4eSVSDpFbaL57bwl+7h3dM/bWrQvzzghEI23tOYSYvVU50jtwet82dsDWjInmn299+y6yGvMpCL4FB87N5FDoeR7xKrq+k= generated-by-azure"
+            }
+        },
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2024-11-01",
+            "name": "[parameters('virtualMachines_vm1_osteff_name')]",
+            "location": "eastus2",
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_D2s_v3"
+                },
+                "additionalCapabilities": {
+                    "hibernationEnabled": false
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "canonical",
+                        "offer": "ubuntu-24_04-lts",
+                        "sku": "server",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Linux",
+                        "name": "[concat(parameters('virtualMachines_vm1_osteff_name'), '_OsDisk_1_23b7c8b9d20f45ba930f53ce4b85959b')]",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "managedDisk": {
+                            "storageAccountType": "Premium_LRS",
+                            "id": "[parameters('disks_vm1_osteff_OsDisk_1_23b7c8b9d20f45ba930f53ce4b85959b_externalid')]"
+                        },
+                        "deleteOption": "Delete",
+                        "diskSizeGB": 30
+                    },
+                    "dataDisks": [
+                        {
+                            "lun": 0,
+                            "name": "disk-data-osteff",
+                            "createOption": "Attach",
+                            "caching": "None",
+                            "writeAcceleratorEnabled": false,
+                            "managedDisk": {
+                                "storageAccountType": "Premium_LRS",
+                                "id": "[resourceId('Microsoft.Compute/disks', 'disk-data-osteff')]"
+                            },
+                            "deleteOption": "Detach",
+                            "diskSizeGB": 32,
+                            "toBeDetached": false
+                        }
+                    ],
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "[parameters('virtualMachines_vm1_osteff_name')]",
+                    "adminUsername": "student",
+                    "linuxConfiguration": {
+                        "disablePasswordAuthentication": true,
+                        "ssh": {
+                            "publicKeys": [
+                                {
+                                    "path": "/home/student/.ssh/authorized_keys",
+                                    "keyData": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDHobFES46Vs7oHhMgfH0yTLObiu41qbH4tptrVzjdCG62NArSeswwJpbIY1H2HbXYiRmp4iu16JoHm8pIQXa4aKcdquSPXXxAsiSOzo4UdlFwZL0RVVwilB2XXMFyoX+ohMOtlU6sOBotAPhUwNLwgYB484jQS0jIwfL1U2oiAVdVeAgE7+VdVKNPQH/T9FPaRRJMMc7nuxAu0NULTIunLfp99TPryVr9cVBBwk7QoFC2RIADmuYvlhB1g41VdBQMhqlhZ4l3Olcpse3ZDTC1F0Cn6VvALij8X3JucuNkTymAw5c3nJNkMBz2ycwPyFCzap3clAaW2CoVwz+CdqAdGaAG4Sm2Tg1EPvS6SWAdGAu07E7roAlNyDfzYf7heXP/2KYWmAIUGsZUo9N4yVj4+q6E/0vcoL7I6KyOiczoRwEdSBZZIPdeqBFeTYtcrLAfuoOYNUeDoJt3guerGAa1cZWrd2lRJG6zxXfo76R+ot/Lx2kbT37YSkETSSi90DP0= generated-by-azure"
+                                }
+                            ]
+                        },
+                        "provisionVMAgent": true,
+                        "patchSettings": {
+                            "patchMode": "ImageDefault",
+                            "assessmentMode": "ImageDefault"
+                        }
+                    },
+                    "secrets": [],
+                    "allowExtensionOperations": true,
+                    "requireGuestProvisionSignal": true
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[parameters('networkInterfaces_vm1_osteff506_externalid')]",
+                            "properties": {
+                                "deleteOption": "Detach"
+                            }
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true
+                    }
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Network/networkSecurityGroups",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('networkSecurityGroups_vm_osteff_nsg_name')]",
+            "location": "eastus2",
+            "properties": {
+                "securityRules": []
+            }
+        },
+        {
+            "type": "Microsoft.Network/publicIPAddresses",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('publicIPAddresses_pip_bastion_osteff_name')]",
+            "location": "eastus2",
+            "sku": {
+                "name": "Standard",
+                "tier": "Regional"
+            },
+            "zones": [
+                "1",
+                "2",
+                "3"
+            ],
+            "properties": {
+                "ipAddress": "135.237.234.197",
+                "publicIPAddressVersion": "IPv4",
+                "publicIPAllocationMethod": "Static",
+                "idleTimeoutInMinutes": 4,
+                "ipTags": []
+            }
+        },
+        {
+            "type": "Microsoft.Network/publicIPAddresses",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('publicIPAddresses_vm1_osteff_ip_name')]",
+            "location": "eastus2",
+            "sku": {
+                "name": "Standard",
+                "tier": "Regional"
+            },
+            "properties": {
+                "ipAddress": "172.200.128.254",
+                "publicIPAddressVersion": "IPv4",
+                "publicIPAllocationMethod": "Static",
+                "idleTimeoutInMinutes": 4,
+                "ipTags": [],
+                "ddosSettings": {
+                    "protectionMode": "VirtualNetworkInherited"
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2024-11-01",
+            "name": "[parameters('virtualMachines_vm_osteff_name')]",
+            "location": "eastus2",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_vm_osteff372_z3_name'))]"
+            ],
+            "zones": [
+                "3"
+            ],
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_B1ls"
+                },
+                "additionalCapabilities": {
+                    "hibernationEnabled": false
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "canonical",
+                        "offer": "ubuntu-24_04-lts",
+                        "sku": "server",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Linux",
+                        "name": "[concat(parameters('virtualMachines_vm_osteff_name'), '_OsDisk_1_31b496d3afe5430f952a2dd9d27edd69')]",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "managedDisk": {
+                            "storageAccountType": "Premium_LRS",
+                            "id": "[resourceId('Microsoft.Compute/disks', concat(parameters('virtualMachines_vm_osteff_name'), '_OsDisk_1_31b496d3afe5430f952a2dd9d27edd69'))]"
+                        },
+                        "deleteOption": "Delete",
+                        "diskSizeGB": 30
+                    },
+                    "dataDisks": [],
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "[parameters('virtualMachines_vm_osteff_name')]",
+                    "adminUsername": "student",
+                    "linuxConfiguration": {
+                        "disablePasswordAuthentication": true,
+                        "ssh": {
+                            "publicKeys": [
+                                {
+                                    "path": "/home/student/.ssh/authorized_keys",
+                                    "keyData": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCovTFcITIu+mZRLVv4Bhz7MGrgrD32fUb2DQWR+PfPuMSWWNQXZM2+SpFDTUAIJLYa3uB7usXoX/YinyBXv8B/Vc4/wz1dFGFtkw87xrO53Z466mwE1cz3YZlFMN6gMaHCkAJeldS4lo+74FPClpo8yzl+kK8Hxi5hY8yefTtmNROw23VO1DVWax6QBvFQj+yoBwu34qrXhVgUQxuPmmxu0n9ywoGutA+uNfZ82aqNZ9O8XmcHoR+9I07SYD2k/fAumE4rIlwhtLVB8YbQif5X2JZj5JIo9jECXxwA8fMNqGk6AHdDmwHFekMdz2KdjIrXWvkygHjVREmCs66x0P+Btu2mpP6Wny73dibRKrRWf06gj6IsfTwr1MM6m0/9p7FRZMmlxRLWUcsjsnqr6v9n0rEMwScrdLW/K4eSVSDpFbaL57bwl+7h3dM/bWrQvzzghEI23tOYSYvVU50jtwet82dsDWjInmn299+y6yGvMpCL4FB87N5FDoeR7xKrq+k= generated-by-azure"
+                                }
+                            ]
+                        },
+                        "provisionVMAgent": true,
+                        "patchSettings": {
+                            "patchMode": "ImageDefault",
+                            "assessmentMode": "ImageDefault"
+                        }
+                    },
+                    "secrets": [],
+                    "allowExtensionOperations": true,
+                    "requireGuestProvisionSignal": true
+                },
+                "securityProfile": {
+                    "uefiSettings": {
+                        "secureBootEnabled": true,
+                        "vTpmEnabled": true
+                    },
+                    "securityType": "TrustedLaunch"
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_vm_osteff372_z3_name'))]",
+                            "properties": {
+                                "deleteOption": "Detach"
+                            }
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true
+                    }
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Network/bastionHosts",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('bastionHosts_bastion_osteff_name')]",
+            "location": "eastus2",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_pip_bastion_osteff_name'))]"
+            ],
+            "sku": {
+                "name": "Standard"
+            },
+            "zones": [
+                "1",
+                "2",
+                "3"
+            ],
+            "properties": {
+                "dnsName": "bst-69c03ec7-c45b-4b34-8db3-235750f8f681.bastion.azure.com",
+                "scaleUnits": 2,
+                "enableTunneling": false,
+                "enableIpConnect": false,
+                "disableCopyPaste": false,
+                "enableShareableLink": false,
+                "enableKerberos": false,
+                "enableSessionRecording": false,
+                "enablePrivateOnlyBastion": false,
+                "ipConfigurations": [
+                    {
+                        "name": "IpConf",
+                        "id": "[concat(resourceId('Microsoft.Network/bastionHosts', parameters('bastionHosts_bastion_osteff_name')), '/bastionHostIpConfigurations/IpConf')]",
+                        "properties": {
+                            "privateIPAllocationMethod": "Dynamic",
+                            "publicIPAddress": {
+                                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_pip_bastion_osteff_name'))]"
+                            },
+                            "subnet": {
+                                "id": "[concat(parameters('virtualNetworks_vnet_core_osteff_externalid'), '/subnets/AzureBastionSubnet')]"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/networkInterfaces",
+            "apiVersion": "2024-07-01",
+            "name": "[parameters('networkInterfaces_vm_osteff372_z3_name')]",
+            "location": "eastus2",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_vm_osteff_nsg_name'))]"
+            ],
+            "kind": "Regular",
+            "properties": {
+                "ipConfigurations": [
+                    {
+                        "name": "ipconfig1",
+                        "id": "[concat(resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_vm_osteff372_z3_name')), '/ipConfigurations/ipconfig1')]",
+                        "type": "Microsoft.Network/networkInterfaces/ipConfigurations",
+                        "properties": {
+                            "privateIPAddress": "10.0.1.7",
+                            "privateIPAllocationMethod": "Dynamic",
+                            "subnet": {
+                                "id": "[concat(parameters('virtualNetworks_vnet_core_osteff_externalid'), '/subnets/snet-web')]"
+                            },
+                            "primary": true,
+                            "privateIPAddressVersion": "IPv4"
+                        }
+                    }
+                ],
+                "dnsSettings": {
+                    "dnsServers": []
+                },
+                "enableAcceleratedNetworking": false,
+                "enableIPForwarding": false,
+                "disableTcpStateTracking": false,
+                "networkSecurityGroup": {
+                    "id": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_vm_osteff_nsg_name'))]"
+                },
+                "nicType": "Standard",
+                "auxiliaryMode": "None",
+                "auxiliarySku": "None"
+            }
+        }
+    ]
+}
